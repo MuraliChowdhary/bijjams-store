@@ -1,0 +1,15 @@
+{
+  "name": "@bijjam/core",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "dependencies": {
+    "@bijjam/db": "workspace:*",
+    "ioredis": "5.4.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

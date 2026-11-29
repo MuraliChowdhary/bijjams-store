@@ -1,0 +1,17 @@
+{
+  "name": "bijjamfarms-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "bun --filter \"*\" dev",
+    "test": "bun test",
+    "db:generate": "bun --filter \"@bijjam/db\" generate",
+    "db:push": "bun --filter \"@bijjam/db\" push"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

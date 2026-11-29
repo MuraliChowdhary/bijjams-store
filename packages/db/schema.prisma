@@ -1,0 +1,309 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["shared", "organic", "ecoplantix"]
+}
+
+// --- SHARED SCHEMA ---
+
+enum Role {
+  CUSTOMER
+  PHARMACIST
+  ADMIN
+
+  @@schema("shared")
+}
+
+model User {
+  id            String       @id @default(cuid())
+  email         String       @unique
+  passwordHash  String
+  fullName      String
+  role          Role         @default(CUSTOMER)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  addresses     Address[]
+  memberships   UserMembership[]
+  organicCart   OrganicCart?
+  organicOrders OrganicOrder[]
+  prescriptions Prescription[]
+  ecoOrders     EcoplantixOrder[]
+
+  @@schema("shared")
+}
+
+model Address {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  type         String   // SHIPPING, BILLING
+  fullName     String
+  phone        String
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  postalCode   String
+  country      String   @default("India")
+  isDefault    Boolean  @default(false)
+
+  @@schema("shared")
+}
+
+model Membership {
+  id              String           @id @default(cuid())
+  name            String           // 3 Months, 6 Months, 12 Months
+  durationDays    Int
+  pricePaise      Int
+  discountPct     Int              @default(15) // Default 15% for organic
+  active          Boolean          @default(true)
+  userMemberships UserMembership[]
+
+  @@schema("shared")
+}
+
+model UserMembership {
+  id           String     @id @default(cuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id])
+  membershipId String
+  membership   Membership @relation(fields: [membershipId], references: [id])
+  startDate    DateTime   @default(now())
+  endDate      DateTime
+  status       String     @default("ACTIVE") // ACTIVE, EXPIRED, CANCELLED
+
+  @@schema("shared")
+}
+
+model Coupon {
+  id            String    @id @default(cuid())
+  code          String    @unique
+  discountType  String    // PERCENTAGE, FIXED
+  discountValue Int
+  minOrderPaise Int       @default(0)
+  maxDiscountPaise Int?
+  startDate     DateTime  @default(now())
+  endDate       DateTime?
+  usageLimit    Int?
+  usedCount     Int       @default(0)
+  active        Boolean   @default(true)
+
+  @@schema("shared")
+}
+
+model Payment {
+  id              String   @id @default(cuid())
+  orderId         String   // Reference to domain order ID
+  domain          String   // ORGANIC, ECOPLANTIX
+  razorpayOrderId String   @unique
+  razorpayPaymentId String?
+  razorpaySignature String?
+  amountPaise     Int
+  status          String   @default("PENDING") // PENDING, SUCCESS, FAILED
+  createdAt       DateTime @default(now())
+
+  @@schema("shared")
+}
+
+// --- ORGANIC SCHEMA ---
+
+enum StockStatus {
+  IN_STOCK
+  PRE_LAUNCH
+  OUT_OF_STOCK
+
+  @@schema("organic")
+}
+
+model Category {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  description String?
+  products    OrganicProduct[]
+
+  @@schema("organic")
+}
+
+model OrganicProduct {
+  id            String           @id @default(cuid())
+  name          String
+  description   String
+  categoryId    String
+  category      Category         @relation(fields: [categoryId], references: [id])
+  stockStatus   StockStatus      @default(PRE_LAUNCH)
+  concernTags   String[]         // Low GI, Digestive, etc.
+  labReportUrl  String?
+  farmDetails   String?
+  variants      ProductVariant[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@schema("organic")
+}
+
+model ProductVariant {
+  id             String         @id @default(cuid())
+  productId      String
+  product        OrganicProduct @relation(fields: [productId], references: [id])
+  sku            String         @unique
+  weightLabel    String         // 300g, 500g, 1kg
+  pricePaise     Int
+  memberPricePaise Int?          // Optional override, otherwise calc via 15%
+  stockQuantity  Int            @default(0)
+  cartItems      OrganicCartItem[]
+  orderItems     OrganicOrderItem[]
+
+  @@schema("organic")
+}
+
+model OrganicCart {
+  id         String            @id @default(cuid())
+  userId     String            @unique
+  user       User              @relation(fields: [userId], references: [id])
+  couponCode String?
+  items      OrganicCartItem[]
+  updatedAt  DateTime          @updatedAt
+
+  @@schema("organic")
+}
+
+model OrganicCartItem {
+  id        String         @id @default(cuid())
+  cartId    String
+  cart      OrganicCart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  quantity  Int
+
+  @@unique([cartId, variantId])
+  @@schema("organic")
+}
+
+model OrganicOrder {
+  id               String             @id @default(cuid())
+  userId           String
+  user             User               @relation(fields: [userId], references: [id])
+  status           String             @default("PENDING")
+  subtotalPaise    Int
+  discountPaise    Int                @default(0)
+  shippingPaise    Int                @default(0)
+  totalPaise       Int
+  couponCode       String?
+  items            OrganicOrderItem[]
+  shippingAddressId String
+  createdAt        DateTime           @default(now())
+
+  @@schema("organic")
+}
+
+model OrganicOrderItem {
+  id          String         @id @default(cuid())
+  orderId     String
+  order       OrganicOrder   @relation(fields: [orderId], references: [id])
+  variantId   String
+  variant     ProductVariant @relation(fields: [variantId], references: [id])
+  quantity    Int
+  pricePaise  Int            // Price at time of purchase
+
+  @@schema("organic")
+}
+
+// --- ECOPLANTIX SCHEMA ---
+
+enum MedicineStockStatus {
+  IN_STOCK
+  PRE_LAUNCH
+  OUT_OF_STOCK
+
+  @@schema("ecoplantix")
+}
+
+model Medicine {
+  id                  String               @id @default(cuid())
+  name                String
+  description         String
+  requiresPrescription Boolean             @default(false)
+  stockStatus         MedicineStockStatus  @default(PRE_LAUNCH)
+  pricePaise          Int                  // Base price
+  batches             MedicineBatch[]
+  orderItems          EcoplantixOrderItem[]
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  @@schema("ecoplantix")
+}
+
+model MedicineBatch {
+  id             String               @id @default(cuid())
+  medicineId     String
+  medicine       Medicine             @relation(fields: [medicineId], references: [id])
+  batchNumber    String
+  mfdDate        DateTime
+  expiryDate     DateTime
+  stockQuantity  Int
+  allocations    EcoplantixOrderBatch[]
+
+  @@index([medicineId, expiryDate])
+  @@schema("ecoplantix")
+}
+
+model Prescription {
+  id             String            @id @default(cuid())
+  userId         String
+  user           User              @relation(fields: [userId], references: [id])
+  imageUrl       String            // Cloudflare R2 URL
+  status         String            @default("PENDING_REVIEW") // PENDING_REVIEW, APPROVED, REJECTED
+  reviewedBy     String?           // Pharmacist User ID
+  notes          String?
+  orders         EcoplantixOrder[]
+  createdAt      DateTime          @default(now())
+
+  @@schema("ecoplantix")
+}
+
+model EcoplantixOrder {
+  id               String                @id @default(cuid())
+  userId           String
+  user             User                  @relation(fields: [userId], references: [id])
+  prescriptionId   String?
+  prescription     Prescription?         @relation(fields: [prescriptionId], references: [id])
+  status           String                @default("PENDING")
+  subtotalPaise    Int
+  discountPaise    Int                   @default(0)
+  shippingPaise    Int                   @default(0)
+  totalPaise       Int
+  items            EcoplantixOrderItem[]
+  shippingAddressId String
+  createdAt        DateTime              @default(now())
+
+  @@schema("ecoplantix")
+}
+
+model EcoplantixOrderItem {
+  id          String                 @id @default(cuid())
+  orderId     String
+  order       EcoplantixOrder        @relation(fields: [orderId], references: [id])
+  medicineId  String
+  medicine    Medicine               @relation(fields: [medicineId], references: [id])
+  quantity    Int
+  pricePaise  Int
+  batchAllocations EcoplantixOrderBatch[]
+
+  @@schema("ecoplantix")
+}
+
+model EcoplantixOrderBatch {
+  id          String              @id @default(cuid())
+  orderItemId String
+  orderItem   EcoplantixOrderItem @relation(fields: [orderItemId], references: [id])
+  batchId     String
+  batch       MedicineBatch       @relation(fields: [batchId], references: [id])
+  quantity    Int
+
+  @@schema("ecoplantix")
+}
