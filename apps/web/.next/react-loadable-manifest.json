@@ -1,28 +1,20 @@
 {
-  "app/(ecoplantix)/admin/orders/page.tsx -> @/components/admin/order-fulfillment-drawer": {
-    "id": 9282,
-    "files": [
-      "static/chunks/282.b4b392fec054439d.js"
-    ]
-  },
   "components/providers/app-providers.tsx -> @/components/auth/auth-modal": {
-    "id": 1610,
+    "id": "components/providers/app-providers.tsx -> @/components/auth/auth-modal",
     "files": [
-      "static/chunks/610.48edaa99c872437a.js"
+      "static/chunks/_app-pages-browser_src_components_auth_auth-modal_tsx.js"
     ]
   },
   "components/providers/app-providers.tsx -> @/components/ecoplantix/eco-cart-drawer": {
-    "id": 2719,
+    "id": "components/providers/app-providers.tsx -> @/components/ecoplantix/eco-cart-drawer",
     "files": [
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/719.86b464f370384a9e.js"
+      "static/chunks/_app-pages-browser_src_components_ecoplantix_eco-cart-drawer_tsx.js"
     ]
   },
   "components/providers/app-providers.tsx -> @/components/organic/organic-cart-drawer": {
-    "id": 6777,
+    "id": "components/providers/app-providers.tsx -> @/components/organic/organic-cart-drawer",
     "files": [
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/777.e6f77b3c1f66e2ea.js"
+      "static/chunks/_app-pages-browser_src_components_organic_organic-cart-drawer_tsx.js"
     ]
   }
 }

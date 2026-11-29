@@ -1,186 +1,30 @@
 {
   "pages": {
-    "/_not-found/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/app/_not-found/page-39c4433bc1f3c696.js"
-    ],
     "/layout": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/css/359a4847409b0171.css",
-      "static/chunks/cae099e4-a5e10e076a64edf8.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/493-c7038e207a31b492.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/layout-d2bdc83ef61a6a54.js"
-    ],
-    "/(ecoplantix)/admin/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/(ecoplantix)/admin/page-630fabb5df2fcb7c.js"
-    ],
-    "/(ecoplantix)/prescriptions/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/850-b05f857b8b06708f.js",
-      "static/chunks/app/(ecoplantix)/prescriptions/page-cb0bee652ead30b1.js"
-    ],
-    "/(organic)/collective/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/(organic)/collective/page-822f4f3e849e79e2.js"
-    ],
-    "/account/prescriptions/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/850-b05f857b8b06708f.js",
-      "static/chunks/app/account/prescriptions/page-8d3e83c6451c946a.js"
-    ],
-    "/account/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/account/page-7cf38804b12bf7fd.js"
-    ],
-    "/orders/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/orders/page-7dc66dcf0908fcb9.js"
-    ],
-    "/auth/register/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/auth/register/page-ca5c28189c54344d.js"
-    ],
-    "/(ecoplantix)/admin/orders/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/(ecoplantix)/admin/orders/page-b7f8354497d7780a.js"
-    ],
-    "/(ecoplantix)/medicines/[id]/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/(ecoplantix)/medicines/[id]/page-1087ed619b4efc23.js"
-    ],
-    "/(organic)/products/[slug]/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/(organic)/products/[slug]/page-1ceb3ea1ba93c639.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/css/app/layout.css",
+      "static/chunks/app/layout.js"
     ],
     "/(organic)/collections/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/750-578c080f61667a36.js",
-      "static/chunks/app/(organic)/collections/page-c121d37dcfb80493.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(organic)/collections/page.js"
     ],
-    "/auth/login/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/auth/login/page-c287912646ca03d0.js"
+    "/account/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/account/page.js"
     ],
-    "/(organic)/collections/[category]/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/750-578c080f61667a36.js",
-      "static/chunks/app/(organic)/collections/[category]/page-f65908032b4e96a5.js"
-    ],
-    "/favorites/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/app/favorites/page-b4de2cd2ad41ffb5.js"
+    "/orders/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/orders/page.js"
     ],
     "/(organic)/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/12-38ebfe3b8df47afe.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/750-578c080f61667a36.js",
-      "static/chunks/app/(organic)/page-0d0593488bee5945.js"
-    ],
-    "/(organic)/concerns/[concern]/page": [
-      "static/chunks/webpack-e3e4b6bf863f97fe.js",
-      "static/chunks/61e81340-c6abb72432061ea1.js",
-      "static/chunks/814-fec1017cf0249b7a.js",
-      "static/chunks/main-app-08ab6ee585e9c0c1.js",
-      "static/chunks/872-5de3fef2b2f0b8f9.js",
-      "static/chunks/703-33643bc131b69f6e.js",
-      "static/chunks/650-331c3f23d4b10127.js",
-      "static/chunks/750-578c080f61667a36.js",
-      "static/chunks/app/(organic)/concerns/[concern]/page-f65908032b4e96a5.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(organic)/page.js"
     ]
   }
 }

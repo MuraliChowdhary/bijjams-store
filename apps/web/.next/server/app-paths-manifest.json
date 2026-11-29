@@ -1,19 +1,6 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
-  "/(ecoplantix)/admin/page": "app/(ecoplantix)/admin/page.js",
-  "/(ecoplantix)/prescriptions/page": "app/(ecoplantix)/prescriptions/page.js",
-  "/(organic)/collective/page": "app/(organic)/collective/page.js",
-  "/account/prescriptions/page": "app/account/prescriptions/page.js",
   "/account/page": "app/account/page.js",
-  "/orders/page": "app/orders/page.js",
-  "/auth/register/page": "app/auth/register/page.js",
-  "/(ecoplantix)/admin/orders/page": "app/(ecoplantix)/admin/orders/page.js",
-  "/(ecoplantix)/medicines/[id]/page": "app/(ecoplantix)/medicines/[id]/page.js",
-  "/(organic)/products/[slug]/page": "app/(organic)/products/[slug]/page.js",
   "/(organic)/collections/page": "app/(organic)/collections/page.js",
-  "/auth/login/page": "app/auth/login/page.js",
-  "/(organic)/collections/[category]/page": "app/(organic)/collections/[category]/page.js",
-  "/favorites/page": "app/favorites/page.js",
-  "/(organic)/page": "app/(organic)/page.js",
-  "/(organic)/concerns/[concern]/page": "app/(organic)/concerns/[concern]/page.js"
+  "/orders/page": "app/orders/page.js",
+  "/(organic)/page": "app/(organic)/page.js"
 }
