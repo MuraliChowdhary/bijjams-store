@@ -18,6 +18,15 @@ export async function listUserPrescriptions(userId: string) {
   });
 }
 
+export async function listAllPrescriptionsForReview() {
+  return prisma.prescription.findMany({
+    include: {
+      user: { select: { id: true, email: true, fullName: true } },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}
+
 export async function reviewPrescription(
   pharmacistId: string,
   prescriptionId: string,
@@ -30,12 +39,21 @@ export async function reviewPrescription(
     throw new AppError('Prescription not found', 404);
   }
 
-  return prisma.prescription.update({
+  const updated = await prisma.prescription.update({
     where: { id: prescriptionId },
     data: {
       status: input.status,
       reviewedBy: pharmacistId,
-      notes: input.notes,
+      notes: input.notes ?? existing.notes,
+    },
+    include: {
+      user: { select: { id: true, email: true, fullName: true } },
     },
   });
+
+  return {
+    ...updated,
+    reviewNotes: updated.notes ?? null,
+    rejectionReason: updated.status === 'REJECTED' ? (updated.notes ?? null) : null,
+  };
 }

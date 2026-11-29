@@ -160,3 +160,21 @@ export async function checkoutEcoplantixOrder(
     return order;
   });
 }
+
+export async function listEcoplantixOrders(userId: string) {
+  return prisma.ecoplantixOrder.findMany({
+    where: { userId },
+    include: {
+      prescription: { select: { id: true, status: true } },
+      items: {
+        include: {
+          medicine: { select: { id: true, name: true } },
+          batchAllocations: {
+            include: { batch: { select: { batchNumber: true, expiryDate: true } } },
+          },
+        },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}

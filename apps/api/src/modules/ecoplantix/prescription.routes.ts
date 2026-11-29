@@ -48,6 +48,28 @@ prescriptionRouter.get('/me', async (req: Request, res: Response, next: NextFunc
   }
 });
 
+prescriptionRouter.get('/my', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const prescriptions = await prescriptionService.listUserPrescriptions(req.user!.userId);
+    res.json({ prescriptions });
+  } catch (err) {
+    next(err);
+  }
+});
+
+prescriptionRouter.get(
+  '/queue',
+  authorize(Role.PHARMACIST, Role.ADMIN),
+  async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const prescriptions = await prescriptionService.listAllPrescriptionsForReview();
+      res.json({ prescriptions });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 prescriptionRouter.patch(
   '/:id/review',
   authorize(Role.PHARMACIST, Role.ADMIN),

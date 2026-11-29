@@ -7,6 +7,8 @@ import { authRouter } from './modules/shared/auth.routes';
 import { addressRouter } from './modules/shared/address.routes';
 import { membershipRouter } from './modules/shared/membership.routes';
 import { paymentRouter } from './modules/shared/payment.routes';
+import { adminOrdersRouter } from './modules/shared/admin-orders.routes';
+import { favoriteRouter } from './modules/shared/favorite.routes';
 import { organicCatalogRouter } from './modules/organic/organic-catalog.routes';
 import { organicCartRouter } from './modules/organic/organic-cart.routes';
 import { organicCheckoutRouter } from './modules/organic/organic-checkout.routes';
@@ -34,6 +36,8 @@ export const createApp = () => {
   app.use('/api/addresses', addressRouter);
   app.use('/api/memberships', membershipRouter);
   app.use('/api/payments', paymentRouter);
+  app.use('/api/admin/orders', adminOrdersRouter);
+  app.use('/api/favorites', favoriteRouter);
 
   app.use('/api/organic', organicCatalogRouter);
   app.use('/api/organic/cart', organicCartRouter);

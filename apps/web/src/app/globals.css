@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root,
+[data-store="organic"] {
+  --bg-canvas: #F4F3EE;
+  --bg-surface: #EBE9E1;
+  --bg-elevated: #FFFFFF;
+  --ink-primary: #141413;
+  --ink-muted: #5C5B57;
+  --border-hairline: #DCDAD1;
+  --brand-accent: #D97757;
+  --brand-primary: #2F5233;
+  --brand-hover: #233E26;
+  --brand-foreground: #F4F3EE;
+  --accent-soft: #F6E5DE;
+  --color-danger: #B43C2F;
+  --color-success: #2F6F44;
+}
+
+[data-store="ecoplantix"] {
+  --bg-canvas: #F4F7F6;
+  --bg-surface: #E8EFECE6;
+  --bg-elevated: #FFFFFF;
+  --ink-primary: #121B1A;
+  --ink-muted: #4E6360;
+  --border-hairline: #D4DFDC;
+  --brand-accent: #0F5C52;
+  --brand-primary: #0F5C52;
+  --brand-hover: #0A463E;
+  --brand-foreground: #FFFFFF;
+  --accent-soft: #E0F0ED;
+  --color-danger: #B43C2F;
+  --color-success: #0F6E56;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-elevated);
+  --color-surface-muted: var(--bg-surface);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-accent: var(--brand-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border-hairline);
+  --color-danger: var(--color-danger);
+  --color-success: var(--color-success);
+
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

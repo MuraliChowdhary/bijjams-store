@@ -19,6 +19,15 @@ organicCheckoutRouter.use((req: Request, _res: Response, next: NextFunction) => 
   next();
 });
 
+organicCheckoutRouter.get('/', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const orders = await checkoutService.listOrganicOrders(req.user!.userId);
+    res.json({ orders });
+  } catch (err) {
+    next(err);
+  }
+});
+
 organicCheckoutRouter.post('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const input = checkoutSchema.parse(req.body);

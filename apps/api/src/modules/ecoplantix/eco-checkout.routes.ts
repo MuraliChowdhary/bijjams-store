@@ -29,6 +29,15 @@ ecoCheckoutRouter.use((req: Request, _res: Response, next: NextFunction) => {
   next();
 });
 
+ecoCheckoutRouter.get('/', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const orders = await ecoCheckoutService.listEcoplantixOrders(req.user!.userId);
+    res.json({ orders });
+  } catch (err) {
+    next(err);
+  }
+});
+
 ecoCheckoutRouter.post('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const input = ecoCheckoutSchema.parse(req.body);

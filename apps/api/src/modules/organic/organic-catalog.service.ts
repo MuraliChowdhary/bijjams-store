@@ -53,3 +53,20 @@ export async function getOrganicProductById(id: string) {
     isPreLaunch: product.stockStatus === 'PRE_LAUNCH',
   };
 }
+
+export async function updateOrganicProductStockStatus(
+  id: string,
+  stockStatus: 'IN_STOCK' | 'PRE_LAUNCH' | 'OUT_OF_STOCK'
+) {
+  const existing = await prisma.organicProduct.findUnique({ where: { id } });
+  if (!existing) {
+    throw new AppError('Organic product not found', 404);
+  }
+  const updated = await prisma.organicProduct.update({
+    where: { id },
+    data: { stockStatus },
+    include: { category: true, variants: true },
+  });
+  await redis.del('organic:products:all:all', `organic:product:${id}`);
+  return { ...updated, isPreLaunch: updated.stockStatus === 'PRE_LAUNCH' };
+}

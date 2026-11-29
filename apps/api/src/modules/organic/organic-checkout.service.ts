@@ -115,3 +115,19 @@ export async function checkoutOrganicCart(
     return order;
   });
 }
+
+export async function listOrganicOrders(userId: string) {
+  return prisma.organicOrder.findMany({
+    where: { userId },
+    include: {
+      items: {
+        include: {
+          variant: {
+            include: { product: { select: { id: true, name: true } } },
+          },
+        },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}
