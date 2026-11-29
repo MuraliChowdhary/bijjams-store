@@ -11,20 +11,10 @@
       "static/chunks/main-app.js",
       "static/chunks/app/(organic)/collections/page.js"
     ],
-    "/account/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/account/page.js"
-    ],
     "/orders/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/orders/page.js"
-    ],
-    "/(organic)/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(organic)/page.js"
     ]
   }
 }
